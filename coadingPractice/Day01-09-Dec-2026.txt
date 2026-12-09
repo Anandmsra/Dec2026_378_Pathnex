@@ -4,5 +4,9 @@
  # create ssh key to communicate local ec2 repo to github repo,
  # also create personal access tocken for that, install git to local instance,
  # create repository And Day file in it,
- # push repo to github
+ # push repo to githu
+ # create PR Request
+ # checkout branch
+ # git pull (pull repo)
+ # again change in repo then push to github
 
