@@ -1,0 +1,8 @@
+ practice:
+ #create aws id, create instance,
+ # create github id, create github repo Dec2026_Anand_Pathnex,
+ # create ssh key to communicate local ec2 repo to github repo,
+ # also create personal access tocken for that, install git to local instance,
+ # create repository And Day file in it,
+ # push repo to github
+
