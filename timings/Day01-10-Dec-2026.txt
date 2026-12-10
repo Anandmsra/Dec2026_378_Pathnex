@@ -1,0 +1,15 @@
+40 minute - Watch first video of dec2026 batch
+2 hour - watch ec2 to github video
+40 minute - practice (create aws id, create instance, create github id, create
+github repo Dec2026_Anand_Pathnex, create ssh key to communicate local ec2 repo to github repo, also create personal access tocken for that, install git to locaec2, create repository, push repo to github)
+practice:
+ #create aws id, create instance,
+ # create github id, create github repo Dec2026_Anand_Pathnex,
+ # create ssh key to communicate local ec2 repo to github repo,
+ # also create personal access tocken for that, install git to local instance,
+ # create repository And Day file in it,
+ # push repo to githu
+ # create PR Request
+ # checkout branch
+ # git pull (pull repo)
+ # again change in repo then push to github
