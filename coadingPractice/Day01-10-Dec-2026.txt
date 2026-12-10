@@ -1,0 +1,44 @@
+# Ansible Task - Install Nginix on Pathnex Server
+
+- name : Install Nginx on Pathnex Server
+  hosts: all
+  become: yes
+
+tasks:
+ - name: Install Nginx
+   yum:
+    name: Nginx
+    state: present
+
+# Docker Installation and First Container
+
+docker --version
+docker run ubuntu echo "Hello Pathnex"
+
+# Docker File
+
+FROM ubuntu:22.04
+CMD ["echo", "Hello Pathnex"]
+
+# Ansible Task
+
+  -name: Install Nginx on Pathnex Server
+    hosts: all
+    become: yes
+
+  tasks:
+    name: Install Nginx
+    yum:
+      name: Nginx
+      state: present
+
+# Docker Installation on First Container
+
+docker --version
+docker run ubuntu echo "Hello Pathnex"
+
+# DockerFile
+
+FROM ubuntu:22.04
+CMD ["echo", "Hello Pathnex"]
+  
