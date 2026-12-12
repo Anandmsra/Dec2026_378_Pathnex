@@ -76,5 +76,5 @@ COPY index.html /usr/share/nginx/html/index.html
 
 # Bash
 docker build -t pathnex-nginx .
-docker run -d -p 80:80 pathnex-nginx
+docker run -d -p 80:80 pathnex-ngnix
 
