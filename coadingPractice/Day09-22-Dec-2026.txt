@@ -1,0 +1,106 @@
+# Day09 - Docker Integration with Jenkins and GitLab
+
+# Ansible - Setup Docker Container with nginx
+- name: Setup Docker Container for Nginx
+  hosts: all
+  become: yes
+  tasks:
+    - name: Pull Nginx Image
+      docker_image:
+	name: nginx
+	source: pull
+    - name: Run Nginx Container
+      docker_container:
+	name: nginx-container
+	image: nginx
+	state: started
+	published_ports: 
+		- "8080:80"
+
+# Terraform - EC2 With Auto Scalling Group
+
+resource "aws_launch_configuration" "example" {
+	name 	  	=  "example_config"
+	image_id  	=  "ami-0abcd1234abcd1234"
+	instance_type	=  "t3.medium" 
+}
+
+resource "aws_autoscalling_group" "example" {
+	desire_capacity	  = 2
+	max_size	  = 3
+	min_size	  = 1
+	vpc_zoneidentifier = ["subnet-12345678"]
+	launch_configuration = aws_launch_configutration.example.id
+}
+
+
+# Kubernates - Horizontal Pod Autoscaller (HPA)
+apiVersion: 1
+kind: Deployment
+metadata: 
+  name: Pathnex-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pathnex-app
+    template:
+	metadata:
+	  app: pathnex-app
+	spec:
+	  containers:
+	     - name: nginx
+	       image: nginx
+	       ports:
+		- containerport: 80
+
+---
+
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: pathnex-hpa
+spec: 
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: pathnex-deployment
+minreplicas: 1
+maxreplicas: 10
+targetCPUUtiloizationPercentage: 50
+
+
+# Jenkinsfile - Deploy to Kubernates
+
+pipline {
+  agent any
+  stages {
+    stage ('Deploy to Kubernates') {
+      steps {
+	script {
+	  sh 'kubectl apply -f deployment.yaml'
+	}
+      }
+    }
+  }
+}
+
+
+
+# GitLab CI/CD - Deploy to Kubernates
+stages:
+  - deploy
+
+deploy
+  stage: deploy
+  script: 
+    - kubectl apply -f kubernates/deployment.yaml
+
+
+# Docker
+# Environment Variables
+FROM ubuntu:22.04
+ENV INSTITUTE=Pathnex
+ENV COURSE=DevOps
+CMD echo ""$INSTITUTE - $COURSE
+
